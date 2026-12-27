@@ -13,7 +13,7 @@ This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl1
 
 ## Install
 
-This add-on is only useful together with Walk-in Rooms. Without them there are no marks.
+This add-on is only useful together with [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms). Without them there are no marks.
 
 1. Install everything under "What you need".
 2. Download this repository and build the add-on, see [Build and tests](#build-and-tests). You get the file `AppRecipes.BuildingMarks.asi`.
@@ -37,11 +37,11 @@ Do not edit the `[Buildings]` section by hand, because `footprints.py` replaces 
 
 ## How it works
 
-**Where the places come from.** We read the places from the settings file of Walk-in Rooms, which contains the position and the size of each room. A mark needs the outline of the whole building, which is often larger than the room. These outlines are in the `[Buildings]` section of our own settings file, and `footprints.py` writes them. A building without a line there gets the outline of its room.
+**Where the places come from.** We read the places from the settings file of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which contains the position and the size of each room. A mark needs the outline of the whole building, which is often larger than the room. These outlines are in the `[Buildings]` section of our own settings file, and `footprints.py` writes them. A building without a line there gets the outline of its room.
 
-**Drawing.** We draw the marks after the map and before the icons, so the icons and the arrow of the player stay visible on top. For the positions we call the functions of the game that place its own icons. Mods such as V HUD and Widescreen Fix replace parts of these functions, so the marks also fit their maps.
+**Drawing.** We draw the marks after the map and before the icons, so the icons and the arrow of the player stay visible on top. For the positions we call the functions of the game that place its own icons. Mods such as [V HUD](https://www.mixmods.com.br/2019/04/gta-v-hud-by-dk22pac-next-gen-old-gen/) and [Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack) replace parts of these functions, so the marks also fit their maps.
 
-A plugin that changes our settings while the game runs can call the exported function `AppRecipes_ReadSettings` afterwards.
+A plugin that changes our settings while the game runs, such as [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu), can call the exported function `AppRecipes_ReadSettings` afterwards.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -64,15 +64,15 @@ We read, call or change these addresses:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
-To write the outlines again for your own package of Walk-in Rooms, put this folder into your copy of `gtasa-walk-in-rooms`, next to the folder `walk-in-rooms`, whose kit we use to read the map. Then give `build.sh` the settings file of the package. This needs Python 3 with NumPy:
+To write the outlines again for your own package of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), put this folder into your copy of `gtasa-walk-in-rooms`, next to the folder `walk-in-rooms`, whose kit we use to read the map. Then give `build.sh` the settings file of the package. This needs [Python 3](https://www.python.org) with [NumPy](https://github.com/numpy/numpy):
 
     sh build.sh <AppRecipes.WalkInRooms.ini>
 
-The test draws the marks on stand-ins for the maps of the game. It needs the settings file of a package of Walk-in Rooms, which is not in this repository because it is written when you build the rooms:
+The test draws the marks on stand-ins for the maps of the game. It needs the settings file of a package of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which is not in this repository because it is written when you build the rooms:
 
     test_marks.exe <AppRecipes.WalkInRooms.ini> <AppRecipes.BuildingMarks.ini>
 
