@@ -139,10 +139,15 @@ static void test_reading(const char *rooms, const char *marks) {
     check(g_on && g_colour.alpha > 100 && g_colour.alpha < 130, "without settings the marks are on and faint");
     double start = milliseconds();
     g_count = read_places(rooms);
-    int room_only = read_buildings(g_ini) == 0 && g_places[0].half_width > 11 && g_places[0].half_width < 12;
+    int twice = 0, room_only = read_buildings(g_ini) == 0;
+    for (int i = 0; i < g_count; i++)
+        for (int k = 0; k < i; k++) twice += !strcmp(g_places[i].name, g_places[k].name);
+    const Place *shop = g_places;
+    while (shop < g_places + g_count && strcmp(shop->name, "AmmuAngelPine")) shop++;
+    room_only &= shop < g_places + g_count && fabsf(shop->half_width - 7.81f - ROOM_MARGIN) < 0.05f;
     int outlines = read_buildings(marks), sensible = 1;
     printf("        %d places, %d outlines of buildings, read in %.2f ms\n", g_count, outlines, milliseconds() - start);
-    check(g_count == 143, "every place has one mark");
+    check(g_count > 0 && !twice, "every place has one mark");
     check(room_only, "without the outlines a mark is as large as the room");
     for (int i = 0; i < g_count; i++) sensible &= g_places[i].half_width > 0.5f && g_places[i].half_width < 65 && g_places[i].half_depth > 0.5f && g_places[i].half_depth < 65;
     check(outlines > 50, "the add-on reads the outlines that footprints.py wrote");
