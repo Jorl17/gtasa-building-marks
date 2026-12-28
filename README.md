@@ -1,6 +1,6 @@
 # Building Marks
 
-Shows faint marks on the minimap and on the map of the pause menu for the buildings of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), so you can see where you can walk in. Each mark has the outline of its building.
+Shows faint marks on the minimap and on the map of the pause menu for the buildings of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), so you can see where you can walk in. Each mark has the shape of the building.
 
 This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
@@ -37,9 +37,9 @@ Do not edit the `[Buildings]` section by hand, because `footprints.py` replaces 
 
 ## How it works
 
-**Where the places come from.** We read the places from the settings file of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which contains the position and the size of each room. A mark needs the outline of the whole building, which is often larger than the room. These outlines are in the `[Buildings]` section of our own settings file, and `footprints.py` writes them. A building without a line there gets the outline of its room.
+**Where the places come from.** We read the places from the settings file of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which contains the position and the size of each room. A mark needs the outline of the whole building, which is often larger than the room. These outlines are in the `[Buildings]` section of our own settings file, and `footprints.py` writes them. For a building without a line there, we use the outline of the room.
 
-**Drawing.** We draw the marks after the map and before the icons, so the icons and the arrow of the player stay visible on top. For the positions we call the functions of the game that place its own icons. Mods such as [V HUD](https://www.mixmods.com.br/2019/04/gta-v-hud-by-dk22pac-next-gen-old-gen/) and [Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack) replace parts of these functions, so the marks also fit their maps.
+**Drawing.** We draw the marks after the map and before the icons, so the icons and the arrow of the player stay visible on top. For the positions we call the same functions as the game does for the other icons. Mods such as [V HUD](https://www.mixmods.com.br/2019/04/gta-v-hud-by-dk22pac-next-gen-old-gen/) and [Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack) replace parts of these functions, so the marks also fit their maps.
 
 A plugin that changes our settings while the game runs, such as [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu), can call the exported function `AppRecipes_ReadSettings` afterwards.
 
@@ -72,7 +72,7 @@ To write the outlines again for your own package of [Walk-in Rooms](https://gith
 
     sh build.sh <AppRecipes.WalkInRooms.ini>
 
-The test draws the marks on stand-ins for the maps of the game. It needs the settings file of a package of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which is not in this repository because it is written when you build the rooms:
+The test draws the marks on stand-ins for the maps of the game. For this you need the settings file of a package of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), which is not in this repository because it is written when you build the rooms:
 
     test_marks.exe <AppRecipes.WalkInRooms.ini> <AppRecipes.BuildingMarks.ini>
 
